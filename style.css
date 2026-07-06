@@ -1,0 +1,126 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { overflow: hidden; font-family: 'Lora', serif; color: #2c1e16; }
+
+.screen { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw; height: 100vh; }
+.flex-center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* === PANTALLA INICIAL (JARDÍN GHIBLI) === */
+#intro-screen {
+    /* Aquí va el nombre de TU imagen */
+    background-image: url('fodo-ghibli.jpg'); 
+    background-color: #f4e8d1; /* Un color crema de fondo por si la imagen tarda en cargar */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 10;
+    transition: opacity 1s ease;
+}
+
+/* Una luz cálida sobre el jardín para que el texto resalte */
+.overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(255, 245, 230, 0.2); 
+    pointer-events: none;
+}
+
+.intro-text {
+    font-family: 'Lora', serif;
+    font-size: 2rem; color: #fff;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    margin-bottom: 40px; font-style: italic;
+    z-index: 2;
+    animation: floatText 3s ease-in-out infinite;
+}
+
+/* === FLOR ANIMADA === */
+.flower-wrapper { position: relative; width: 120px; height: 120px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; }
+.flower-layer { position: absolute; font-size: 80px; line-height: 1; user-select: none; transition: all 0.5s ease; }
+.layer-1 { z-index: 3; animation: pulse 2s infinite; }
+.layer-2 { z-index: 2; animation: explodeSmall 3s infinite; opacity: 0.5; }
+.layer-3 { z-index: 1; animation: explode 3s infinite; opacity: 0.3; }
+.flower-wrapper.open .layer-1 { animation: openBig 2.5s forwards; }
+.flower-wrapper.open .layer-2, .flower-wrapper.open .layer-3 { display: none; }
+.flower-wrapper.open ~ .intro-text { opacity: 0; transition: opacity 0.5s; }
+
+/* === PANTALLA DE LA CARTA (ESCRITORIO VINTAGE) === */
+#letter-screen {
+    /* Simula la madera oscura de la mesa */
+    background-color: #740404; 
+    background-image: radial-gradient(circle at center, #800202 0%, #300000 100%);
+}
+
+.paper {
+    /* Usa tu imagen de papel pergamino con bordes */
+    background: url('image_83dba7.jpg') no-repeat center center;
+    background-size: 100% 100%; 
+    width: 95vw; max-width: 1000px; height: 85vh;
+    border-radius: 4px;
+    box-shadow: 20px 20px 40px rgba(0,0,0,0.7); /* Sombra pesada sobre el escritorio */
+    display: flex; flex-direction: column; position: relative;
+    opacity: 0; transform: translateY(80px);
+    transition: all 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.paper.show { opacity: 1; transform: translateY(0); }
+
+.paper-content {
+    /* El padding evita que el texto pise los bordes dibujados de tu imagen */
+    padding: 12% 10%; 
+    overflow-y: auto; flex-grow: 1;
+    scrollbar-width: none; /* Oculta el scrollbar para mayor realismo */
+    position: relative;
+}
+.paper-content::-webkit-scrollbar { display: none; }
+
+/* === TIPOGRAFÍA CALIGRÁFICA === */
+#letter-title {
+    font-family: 'Great Vibes', cursive; /* Estilo caligrafía elegante */
+    font-size: 4.5rem; color: #2c1e16; text-align: center;
+    margin-bottom: 20px; min-height: 90px; font-weight: normal;
+}
+
+.paragraphs p {
+    font-size: 1.15rem; line-height: 1.8; color: #3a2a1f;
+    margin-bottom: 20px; opacity: 0; transform: translateY(15px);
+    transition: all 6s ease;
+}
+.paragraphs p.visible { opacity: 1; transform: translateY(0); }
+.signature { text-align: right; font-family: 'Great Vibes', cursive; font-size: 3rem !important; margin-top: 30px; color: #2c1e16; }
+
+/* === SELLO DE CERA === */
+.wax-seal {
+    width: 60px; height: 60px; background: #7a1515;
+    border-radius: 50%; margin: 20px auto 10px;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.6), 3px 3px 6px rgba(0,0,0,0.5);
+    position: relative; opacity: 0; 
+    /* El transform permite que el hover se anime suavemente */
+    transition: opacity 1s ease 2s, transform 0.3s ease; 
+    cursor: pointer; /* Muestra que se puede hacer clic */
+}
+
+.wax-seal::after {
+    content: '❤'; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); color: #4a0000;
+    font-size: 28px; text-shadow: 1px 1px 0 rgba(255,255,255,0.15);
+}
+
+.wax-seal:hover {
+    transform: scale(1.15); /* Crece un poquito al pasar el mouse */
+}
+
+.paper.show .wax-seal { opacity: 1; }
+
+/* Para que el sello desaparezca rápido al cerrar la carta */
+.paper:not(.show) .wax-seal {
+    transition: opacity 0.3s ease; 
+    opacity: 0;
+}
+/* === PÉTALOS === */
+.petal { position: fixed; top: -10vh; font-size: 20px; z-index: 5; pointer-events: none; animation: fall linear forwards; }
+
+/* === KEYFRAMES === */
+@keyframes explode { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes explodeSmall { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes openBig { 0% { transform: scale(1); } 100% { transform: scale(30); opacity: 0; } }
+@keyframes floatText { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Para vos</title>
+    <!-- Lora para el texto, Great Vibes para la caligrafía estilo "My Dearest" -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="petals-container"></div>
+
+    <!-- PANTALLA INICIAL (Jardín Ghibli) -->
+    <div id="intro-screen" class="screen flex-center">
+        <div class="overlay"></div>
+        <h2 class="intro-text">Ya lo completé</h2>
+        
+        <div class="flower-wrapper" id="flower-btn">
+            <div class="flower-layer layer-3">🌸</div>
+            <div class="flower-layer layer-2">🌸</div>
+            <div class="flower-layer layer-1">🌸</div>
+        </div>
+    </div>
+
+    <!-- PANTALLA DE LA CARTA (Escritorio antiguo) -->
+    <div id="letter-screen" class="screen flex-center" style="display: none;">
+        <!-- El papel usa tu imagen de fondo con bordes -->
+        <div class="paper">
+            <div class="paper-content">
+                <h1 id="letter-title"></h1>
+                
+                <div class="paragraphs" id="letter-body">
+                    <p>Gonzalo Lucas Buceta Stella, sé que tenés 23 años, que sos de Sagitario y que el 28 de Noviembre es tu día. Sé de tu familia: de tu mamá Laura, de tu papá Andrés, de tu hermano Nacho y de Ariel, su papá.</p>
+                    <p>Conozco tus gustos y eso que te hace ser vos. Sé que nada le gana a un buen pastel de papa, a unos ñoquis o a cualquier comida al horno. Sé que odiás el olor a omelette por puro cansancio de comer tanto huevo, y que los tallarines te aburren un poco porque son tu menú fijo de todos los martes. Sé que tu pan favorito es el de panadería: duro por fuera, pero suavecito por dentro... igual que vos. Eso, o un buen pan casero con jamón crudo y aceite. Y sé que tenés debilidad por lo dulce: los chocolates en barra, los aireados, los bombones y el helado de chocolate con almendras, aunque te cuides de no comer de más porque te cae pesado.</p>
+                    <p>Como buen cinéfilo, te gustan las películas de comedia, romance, acción y suspenso. Amás la saga de Avatar, que es de tus favoritas, y el universo de Studio Ghibli; Mi vecino Totoro es tu preferida, aunque te arrepentís de haber visto La tumba de las luciérnagas. Y aunque amás el cine, también sé que a veces preferís ver resúmenes de películas y series con Farid Dieck. Además, conozco esa pequeña manía tuya de que no soportás que el nivel del volumen esté en un número cuyo dígito no termine en 5 o 0. </p>
+                    <p>Sos una persona hermosa, transparente y de convicciones fuertes. Nunca te llamaron la atención los vicios; el humo del tabaco te hace mal y odias su olor y, aunque el aroma de la marihuana te gusta, tu fuerza de voluntad es más grande y no la probás por miedo a no poder dejarla. Sé que te alejaste de Jehová en la secundaria solo para descubrir que esa vida vacía a la que llaman “la gran vida” no era para vos, porque tu alma anhelaba estar cerca de Jehová. No hay en vos orgullo, chismes, mentiras ni hipocresía. Sos carismático, humilde, resolutivo y cariñoso. Sos un gran consejero, un buen oyente, alguien perspicaz y emocionalmente inteligente. Y sí, sé que te enojás relativamente fácil, pero me encanta tu capacidad para hablarlo, para pedir perdón si te equivocás, para escuchar el punto del otro y explicar el tuyo. Jamás sos cruel, no guardás rencor y nunca levantás la voz.</p>
+                    <p>Conozco algunas heridas y admiro cómo sanás. Sé que creciste viendo violencia, viendo sufrir a la persona que te cuidaba, y que eso te llevó a nunca levantarle la mano a tu mamá, nunca faltarle el respeto ni lastimar a nadie en ningún aspecto. Admiro cómo la cuidás y cómo construiste con ella una relación tan tierna, de amigos, pero sin dejar que tome las riendas de tus decisiones. Entiendo el dolor que hay con tu papá, esos dos años de silencio donde la única que se preocupaba por vos era su pareja. Pero lo que más me enorgullece es ver cómo te esforzás cada día por no repetir sus errores, cómo aceptás lo que tenés que mejorar sin usar caretas. No te dejás pisotear, ponés límites sanos y estás lleno de metas, perseverancia y resiliencia. Sé también que, hace poco, empezaste a animarte a hacer las cosas que te gustan por tu cuenta, dándote cuenta de que te estabas perdiendo de mucho solo por no tener quién te acompañara.</p>
+                    <p>También conozco tus miedos. Sé que te aterra volver a enamorarte y repetir la historia del pasado. Temés volverte vulnerable, sonar demasiado cursi o que te vean sensible. Pero detrás de esa cáscara dura de pan de panadería, hay un chico intensamente sensible que solo espera ser amado con la misma lealtad con la que él ama. Alguien que necesita que lo acompañen, que lo escuchen de verdad y que lo miren; que noten esos pequeños detalles y gestos que, por lo general, solo él es capaz de notar en los demás. Anhelás el contacto físico y un amor real. Querés a una mujer que no sea trola, ni mentirosa, falsa, chismosa, hipócrita, infiel, manipuladora, "pick me", "kuka" o vaga de más. Querés a alguien de verdad... y, si es posible, que sea trigueña y tenga rulos.</p>
+                    <p>Aunque sé que no es todo lo que conozco de vos, estás ansioso de que te muestre la página, y quién soy yo para hacerte esperar, total, la página se puede editar y agregar más.</p>
+                    <p><em><strong>Amo que con vos no haya prisa, que mis sentimientos de desarrollen de a poco, sin prisa. Amo la intensidad, amo sentir, pero con vos nadie me apura. Con vos no tengo que sentir con adrenalina, con desesperación, no siento que deba hacerlo, no siento que vayas a irte. Me das la comodidad de sentirme segura, de saber que no debo darlo todo de golpe, de que puedo tomarme el tiempo de realmente estar, conocerte, de que no vas a cruzar ningún límite; me haces sentir que tengo el espacio de no sentirme presionada, de estar sin cumplir expectativas, sin decepcionar, sólo ser yo, y esperar que así me aceptes. Y aunque esto es todo lo que podría decir por ahora,gracias.</strong></em></p>
+                    <p class="signature">Con todo respeto, Ana</p>
+                </div>
+
+                <!-- Sello de cera estilo vintage -->
+                <div class="wax-seal"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Música -->
+    <audio id="bg-music" loop>
+        <source src="Coldplay - Sparks.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
